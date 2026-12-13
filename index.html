@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Duševné zdravie učiteľa — konferencia o človeku, ktorý učí | 19. 3. 2027, Bratislava</title>
-<meta name="description" content="Konferencia o človeku, ktorý učí. Jeden deň, traja hlavní hostia a ďalší odborníci — pre učiteľov a vedenie škôl. 19. marca 2027, Radošinské naivné divadlo, Bratislava.">
+<meta name="description" content="Konferencia o človeku, ktorý učí. Jeden deň, traja hlavní hostia a ďalší odborníci — pre učiteľov a vedenie škôl. 19. marca 2027 od 9:00, Radošinské naivné divadlo, Bratislava.">
 <meta property="og:title" content="Duševné zdravie učiteľa — konferencia o človeku, ktorý učí">
-<meta property="og:description" content="19. marca 2027, Radošinské naivné divadlo, Bratislava. Jeden deň, traja hlavní hostia a ďalší odborníci.">
+<meta property="og:description" content="19. marca 2027 od 9:00, Radošinské naivné divadlo, Bratislava. Jeden deň, traja hlavní hostia a ďalší odborníci.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sk_SK">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,8 +482,9 @@
   .talk-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:1.8rem 1.7rem; display:flex; flex-direction:column; gap:1rem;}
   .talk-title{font-size:1.35rem; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:var(--accent2);}
   .talk-text{font-size:1.05rem; line-height:1.65; color:var(--ink); flex:1;}
-  .talk-card--wide{grid-column:1 / -1;}
-  .talk-card--wide .talk-text--long{column-count:2; column-gap:3rem;}
+  .talk-grid{grid-template-columns:1fr !important;}
+  .talk-card--wide{grid-column:auto;}
+  .talk-card .talk-text{max-width:75ch;}
   .talk-card--wide .talk-text--long p{break-inside:avoid;}
   .talk-sub{font-size:1rem; font-weight:600; color:var(--muted); margin-top:-.4rem;}
   .talk-text--long p{margin-bottom:.75rem;}
@@ -662,6 +663,42 @@
   .org-logo{display:block; width:140px; height:auto; border-radius:16px; margin:.8rem 0 1.1rem; box-shadow:0 8px 22px rgba(37,21,48,.10);}
   @media (max-width:960px){ .sponsors{padding:.5rem 1.5rem 3rem;} }
   @media (max-width:640px){ .sp-logo, .sp-slot{width:100%;} .sp-tier--main .sp-logo img{height:96px;} }
+
+  /* ---------- DÁTUM A ČAS ---------- */
+  .hm-date{display:inline-block; background:var(--orange); color:var(--ink); padding:.22rem .7rem; border-radius:8px; font-weight:800; font-size:1.12rem;}
+  .hm-time{margin-top:.45rem; font-size:1rem; color:#fff;}
+  .hm-time strong{font-size:1.15rem; color:var(--orange);}
+  .p-date{display:inline-block; background:var(--orange); color:var(--ink); padding:.15rem .6rem; border-radius:8px;}
+  .p-d strong{color:var(--accent);}
+  [hidden]{display:none !important;}
+  .cta-buy{display:flex; flex-direction:column; align-items:center; gap:1.2rem; margin:1rem auto 0;}
+  .cta-buy-btn{display:inline-block; background:#fff; color:var(--accent); font-weight:800; font-size:1.15rem; text-decoration:none; padding:1.05rem 2.2rem; border-radius:12px; transition:transform .18s;}
+  .cta-buy-btn:hover{transform:translateY(-2px);}
+  /* celý blok rečníka je klikateľný */
+  .speaker-item.is-clickable{cursor:pointer; transition:background .2s;}
+  .speaker-item.is-clickable:hover{background:rgba(169,70,133,.05);}
+  .speaker-item.is-clickable:hover .sp-name-btn{color:var(--accent);}
+
+  /* ---------- PROGRAM ---------- */
+  .program{padding:6rem 4rem 2rem;}
+  .program-inner{max-width:980px; margin:0 auto;}
+  .program h2{font-weight:600; font-size:clamp(2rem,3.4vw,3rem); letter-spacing:-.02em; margin-bottom:.8rem;}
+  .program-lead{font-size:1.08rem; line-height:1.6; color:var(--muted); margin-bottom:2rem;}
+  .prog-list{list-style:none; border-top:1px solid var(--line);}
+  .prog-row{display:grid; grid-template-columns:110px 1fr; gap:1.4rem; padding:1.15rem 0; border-bottom:1px solid var(--line); align-items:baseline;}
+  .prog-time{font-family:var(--mono); font-size:1.25rem; font-weight:700; color:var(--accent);}
+  .prog-body{display:flex; flex-direction:column; gap:.2rem;}
+  .prog-k{font-family:var(--mono); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .prog-t{font-size:1.2rem; font-weight:700; color:var(--accent2); line-height:1.35;}
+  .prog-w{font-size:1rem; color:var(--ink);}
+  .prog-row--break .prog-time{color:var(--muted); font-weight:400; font-size:1.05rem;}
+  .prog-row--break .prog-k{font-family:var(--font); font-size:1rem; text-transform:none; letter-spacing:0; color:var(--muted);}
+  .program-note{margin-top:1.2rem; font-size:.95rem; color:var(--muted);}
+  .p-d a{color:var(--accent2); font-weight:600;}
+  .talk-time{font-family:var(--mono); font-size:.85rem; letter-spacing:.04em; color:var(--muted); margin-bottom:-.4rem;}
+  .talk-time b{color:var(--accent); font-size:1rem;}
+  @media (max-width:960px){ .program{padding:4rem 1.5rem 1.5rem;} }
+  @media (max-width:640px){ .prog-row{grid-template-columns:64px 1fr; gap:.9rem;} .prog-time{font-size:1.05rem;} .prog-t{font-size:1.08rem;} }
 </style>
 </head>
 <body>
@@ -676,6 +713,7 @@
   <ul class="navlinks">
     <li><a href="#o-konferencii">O konferencii</a></li>
     <li><a href="#recnici">Rečníci</a></li>
+    <li><a href="#program">Program</a></li>
     <li><a href="#temy">Témy</a></li>
     <li><a href="#vstupenky">Vstupenky</a></li>
     <li><a href="#info">Info</a></li>
@@ -691,6 +729,7 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#o-konferencii">O konferencii</a>
   <a href="#recnici">Rečníci</a>
+  <a href="#program">Program</a>
   <a href="#temy">Témy</a>
   <a href="#vstupenky">Vstupenky</a>
   <a href="#info">Info</a>
@@ -728,8 +767,9 @@
       </p>
       <div class="hero-meta">
         <div>
-          <div class="hm-k">DÁTUM</div>
-          <div class="hm-v">19. marca 2027</div>
+          <div class="hm-k">DÁTUM A ČAS</div>
+          <div class="hm-v"><span class="hm-date">19. marca 2027</span></div>
+          <div class="hm-time">začiatok o <strong>9:00</strong> · registrácia 8:00&nbsp;–&nbsp;9:00</div>
         </div>
         <div>
           <div class="hm-k">MIESTO</div>
@@ -742,7 +782,8 @@
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="#registracia" class="btn-solid">Zaregistrovať sa</a>
+        <a href="#vstupenky" class="btn-solid js-buy" hidden>Kúpiť vstupenku</a>
+        <a href="#registracia" class="btn-solid js-presale">Zaregistrovať sa</a>
         <a href="#recnici" class="btn-line">Pozrieť rečníkov</a>
       </div>
     </div>
@@ -952,7 +993,7 @@
       <span class="sp-name-wrap">
         <button class="sp-name sp-name-btn" type="button" data-bio="bio-iz">Ingrid Zachorecová</button>
         <span class="sp-role">Mgr. — pedagogička, mentorka a koučka; riaditeľka ZŠ s MŠ Svätý Peter</span>
-        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ nevedie iba školu, ale aj ľudí</span>
+        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ vedie nielen školu, ale aj ľudí</span>
       </span>
     </li>
 <li class="speaker-item reveal reveal-delay-4">
@@ -961,7 +1002,7 @@
       <span class="sp-name-wrap">
         <button class="sp-name sp-name-btn" type="button" data-bio="bio-zva">Zdenka Valeková</button>
         <span class="sp-role">PaedDr. — špeciálna pedagogička a supervízorka; riaditeľka ZŠ s MŠ Hladovka</span>
-        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ nevedie iba školu, ale aj ľudí</span>
+        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ vedie nielen školu, ale aj ľudí</span>
       </span>
     </li>
 <li class="speaker-item reveal reveal-delay-4">
@@ -970,7 +1011,7 @@
       <span class="sp-name-wrap">
         <button class="sp-name sp-name-btn" type="button" data-bio="bio-ao">Andrea Olejníková</button>
         <span class="sp-role">PhDr., DiS., MBA — riaditeľka a zakladateľka SSOŠ ADVENTIM, Dunajská Streda</span>
-        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ nevedie iba školu, ale aj ľudí</span>
+        <span class="sp-talk">Panelová diskusia riaditeliek: Keď riaditeľ vedie nielen školu, ale aj ľudí</span>
       </span>
     </li>
 <li class="speaker-item reveal reveal-delay-4">
@@ -1084,15 +1125,12 @@
     <p>Ako mentorka EduHub pre región Komárno sprevádza pedagógov pri rozvíjaní ich profesijných kompetencií a vlastného učiteľského rukopisu. Absolvovala akreditovaný koučovací kurz, na základe ktorého najmä aktívne počúvanie, kladenie otázok a podporu samostatnosti uplatňuje vo svojej pedagogickej a riadiacej praxi.</p>
     <p>Pod jej vedením patrí škola vo Svätom Petre medzi školy, ktoré ako prvé zavádzali nový štátny vzdelávací program. Svoje skúsenosti s novým kurikulom a inovatívnymi spôsobmi vyučovania predstavila škola v júni 2026 aj počas návštevy profesora PhDr. Mirona Zelinu.</p>
     <p>Významnou súčasťou jej života je umelecký prednes, tvorivá dramatika a divadlo. Patrila k výrazným recitátorkám Hviezdoslavovho Kubína, pôsobí ako lektorka umeleckého prednesu a od roku 2022 účinkuje v Divadle Paradox v Nových Zámkoch. Tvorivosť, prácu so slovom a dramatické prvky prirodzene prenáša aj do vzdelávacieho procesu a rozvoja školského prostredia.</p>
-    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ nevedie iba školu, ale aj ľudí</div>
-    <p><em>Koučing, supervízia a wellbeing ako tri cesty k zdravšej škole</em></p>
-    <p><strong>Ako vytvárať školu, v ktorej sa dobre učí, ale zároveň aj dobre pracuje?</strong></p>
-    <p>Tri riaditeľky, tri rozdielne profesijné skúsenosti a tri pohľady na podporu ľudí v školskom prostredí.</p>
-    <p><strong>Ingrid Zachorecová</strong> prináša do vedenia školy koučovací prístup – otázky, ktoré podporujú samostatnosť, zodpovednosť a rozvoj potenciálu človeka.</p>
-    <p><strong>Zdenka Valeková</strong> pracuje aj ako supervízorka a otvára tému bezpečného priestoru na reflexiu, spracovanie náročných situácií a prevenciu dlhodobého preťaženia pedagogických tímov.</p>
-    <p><strong>Andrea Olejníková</strong> sa venuje well-beingu, pozitívnej edukácii, klíme školy a vnútornému hodnoteniu jej kvality. Ukazuje, že zdravá škola nevzniká iba z dobrých úmyslov – potrebuje aj spätnú väzbu, dáta, reflexiu a vedomé rozhodnutia vedenia.</p>
-    <p>Panelová diskusia otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
+    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ vedie nielen školu, ale aj ľudí</div>
+    <p><em>Moderuje Zora Vypušťáková · 11:25</em></p>
+    <p>Školy sú prostredím intenzívnych medziľudských vzťahov, náročných rozhodnutí a neustálych zmien. Od pedagógov sa očakáva odborná pripravenosť, schopnosť viesť ľudí, komunikovať s rodičmi, riešiť konflikty a zvládať množstvo situácií, na ktoré neexistuje jediný správny návod. Aj profesionáli, ktorí denne poskytujú oporu druhým, však potrebujú bezpečný priestor na zastavenie, premýšľanie a hľadanie nových možností.</p>
+    <p>Panelová diskusia s tromi riaditeľkami škôl otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
     <p>Nie ako ďalšia povinnosť. Ale ako spôsob, ako vytvárať prostredie, v ktorom ľudia môžu dlhodobo dobre pracovať, spolupracovať a rozvíjať sa.</p>
+    <p>Osobná skúsenosť riaditeliek ukáže, že požiadať o profesionálnu podporu nie je prejavom slabosti alebo zlyhania. Je to prejav zodpovednosti voči sebe, kolegom, škole aj deťom.</p>
   </div>
 
   <div class="bio-source" id="bio-zva">
@@ -1100,29 +1138,23 @@
     <p>Pôsobila ako expertka na multidisciplinárny prístup vo Výskumnom ústave detskej psychológie a patopsychológie a ako regionálna metodička Národného inštitútu vzdelávania a mládeže pre Žilinský kraj. V roku 2025 – 2026 pôsobila ako supervízorka v národnom projekte Duševné zdravie a prevencia – poskytovanie supervízie v online prostredí.</p>
     <p>Vo svojej odbornej praxi sa dlhodobo venuje podpore duševného zdravia detí a mladých ľudí, rozvoju inkluzívneho vzdelávania a efektívnej spolupráci odborníkov z oblasti školstva a poradenstva.</p>
     <p>V oblasti supervízie sa zameriava na podporu pedagogických a odborných zamestnancov i vedúcich pracovníkov škôl a školských zariadení, na profesijnú reflexiu, posilnenie vlastných kompetencií, rozvoj tímovej spolupráce a prevenciu syndrómu vyhorenia. Vo svojej práci vychádza z presvedčenia, že úspešná škola vzniká tam, kde sa systematicky rozvíjajú ľudia, podporuje spolupráca a zdieľa spoločná vízia.</p>
-    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ nevedie iba školu, ale aj ľudí</div>
-    <p><em>Koučing, supervízia a wellbeing ako tri cesty k zdravšej škole</em></p>
-    <p><strong>Ako vytvárať školu, v ktorej sa dobre učí, ale zároveň aj dobre pracuje?</strong></p>
-    <p>Tri riaditeľky, tri rozdielne profesijné skúsenosti a tri pohľady na podporu ľudí v školskom prostredí.</p>
-    <p><strong>Ingrid Zachorecová</strong> prináša do vedenia školy koučovací prístup – otázky, ktoré podporujú samostatnosť, zodpovednosť a rozvoj potenciálu človeka.</p>
-    <p><strong>Zdenka Valeková</strong> pracuje aj ako supervízorka a otvára tému bezpečného priestoru na reflexiu, spracovanie náročných situácií a prevenciu dlhodobého preťaženia pedagogických tímov.</p>
-    <p><strong>Andrea Olejníková</strong> sa venuje well-beingu, pozitívnej edukácii, klíme školy a vnútornému hodnoteniu jej kvality. Ukazuje, že zdravá škola nevzniká iba z dobrých úmyslov – potrebuje aj spätnú väzbu, dáta, reflexiu a vedomé rozhodnutia vedenia.</p>
-    <p>Panelová diskusia otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
+    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ vedie nielen školu, ale aj ľudí</div>
+    <p><em>Moderuje Zora Vypušťáková · 11:25</em></p>
+    <p>Školy sú prostredím intenzívnych medziľudských vzťahov, náročných rozhodnutí a neustálych zmien. Od pedagógov sa očakáva odborná pripravenosť, schopnosť viesť ľudí, komunikovať s rodičmi, riešiť konflikty a zvládať množstvo situácií, na ktoré neexistuje jediný správny návod. Aj profesionáli, ktorí denne poskytujú oporu druhým, však potrebujú bezpečný priestor na zastavenie, premýšľanie a hľadanie nových možností.</p>
+    <p>Panelová diskusia s tromi riaditeľkami škôl otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
     <p>Nie ako ďalšia povinnosť. Ale ako spôsob, ako vytvárať prostredie, v ktorom ľudia môžu dlhodobo dobre pracovať, spolupracovať a rozvíjať sa.</p>
+    <p>Osobná skúsenosť riaditeliek ukáže, že požiadať o profesionálnu podporu nie je prejavom slabosti alebo zlyhania. Je to prejav zodpovednosti voči sebe, kolegom, škole aj deťom.</p>
   </div>
 
   <div class="bio-source" id="bio-ao">
     <p>PhDr. Andrea Olejníková, DiS., MBA, je riaditeľkou a zakladateľkou <a href="https://ssosadventim.edupage.org/" target="_blank" rel="noopener">Súkromnej strednej odbornej školy ADVENTIM</a> v Dunajskej Strede. V riadiacej činnosti sa venuje podpore wellbeingu učiteľov, rozvoju školskej klímy a využívaniu spätnej väzby pri hodnotení kvality školy.</p>
     <p>Vo vedeckom výskume sa zameriava na duševné zdravie žiakov stredných odborných škôl v kontexte pozitívnej psychológie. V panelovej diskusii predstaví skúsenosti s interpretáciou výsledkov meraní wellbeingu a ich využitím pri podpore učiteľov.</p>
-    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ nevedie iba školu, ale aj ľudí</div>
-    <p><em>Koučing, supervízia a wellbeing ako tri cesty k zdravšej škole</em></p>
-    <p><strong>Ako vytvárať školu, v ktorej sa dobre učí, ale zároveň aj dobre pracuje?</strong></p>
-    <p>Tri riaditeľky, tri rozdielne profesijné skúsenosti a tri pohľady na podporu ľudí v školskom prostredí.</p>
-    <p><strong>Ingrid Zachorecová</strong> prináša do vedenia školy koučovací prístup – otázky, ktoré podporujú samostatnosť, zodpovednosť a rozvoj potenciálu človeka.</p>
-    <p><strong>Zdenka Valeková</strong> pracuje aj ako supervízorka a otvára tému bezpečného priestoru na reflexiu, spracovanie náročných situácií a prevenciu dlhodobého preťaženia pedagogických tímov.</p>
-    <p><strong>Andrea Olejníková</strong> sa venuje well-beingu, pozitívnej edukácii, klíme školy a vnútornému hodnoteniu jej kvality. Ukazuje, že zdravá škola nevzniká iba z dobrých úmyslov – potrebuje aj spätnú väzbu, dáta, reflexiu a vedomé rozhodnutia vedenia.</p>
-    <p>Panelová diskusia otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
+    <div class="modal-talk-title"><span class="modal-talk-label">Panelová diskusia riaditeliek</span>Keď riaditeľ vedie nielen školu, ale aj ľudí</div>
+    <p><em>Moderuje Zora Vypušťáková · 11:25</em></p>
+    <p>Školy sú prostredím intenzívnych medziľudských vzťahov, náročných rozhodnutí a neustálych zmien. Od pedagógov sa očakáva odborná pripravenosť, schopnosť viesť ľudí, komunikovať s rodičmi, riešiť konflikty a zvládať množstvo situácií, na ktoré neexistuje jediný správny návod. Aj profesionáli, ktorí denne poskytujú oporu druhým, však potrebujú bezpečný priestor na zastavenie, premýšľanie a hľadanie nových možností.</p>
+    <p>Panelová diskusia s tromi riaditeľkami škôl otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
     <p>Nie ako ďalšia povinnosť. Ale ako spôsob, ako vytvárať prostredie, v ktorom ľudia môžu dlhodobo dobre pracovať, spolupracovať a rozvíjať sa.</p>
+    <p>Osobná skúsenosť riaditeliek ukáže, že požiadať o profesionálnu podporu nie je prejavom slabosti alebo zlyhania. Je to prejav zodpovednosti voči sebe, kolegom, škole aj deťom.</p>
   </div>
 
   <div class="bio-source" id="bio-am">
@@ -1141,50 +1173,89 @@
   </div>
 </section>
 
+<section class="program" id="program">
+  <div class="program-inner reveal">
+    <h2>Program <span class="accent">konferencie</span></h2>
+    <p class="program-lead">Piatok 19. marca 2027 · Hlavná sála Radošinského naivného divadla · registrácia účastníkov 8:00&nbsp;–&nbsp;9:00 · moderuje JUDr. Zora Vypušťáková</p>
+    <ol class="prog-list">
+      <li class="prog-row prog-row--break"><time class="prog-time">8:00</time><div class="prog-body"><span class="prog-k">Registrácia účastníkov</span></div></li>
+      <li class="prog-row"><time class="prog-time">9:00</time><div class="prog-body"><span class="prog-k">Hudobné otvorenie</span><span class="prog-t">Spev</span><span class="prog-w">Mgr. Alexandra Múdra</span></div></li>
+      <li class="prog-row"><time class="prog-time">9:05</time><div class="prog-body"><span class="prog-k">Otvorenie a prednáška</span><span class="prog-t">Keď porozumenie sebe mení vzťahy aj školu</span><span class="prog-w">JUDr. Zora Vypušťáková a Ing. Ľubomír Vypušťák</span></div></li>
+      <li class="prog-row"><time class="prog-time">9:35</time><div class="prog-body"><span class="prog-k">Panelová diskusia</span><span class="prog-t">Duševné zdravie učiteľa</span><span class="prog-w">prof. PhDr. Miron Zelina, doc. PhDr. Emil Komárik, PaedDr. Ladislav Alberty</span></div></li>
+      <li class="prog-row"><time class="prog-time">10:15</time><div class="prog-body"><span class="prog-k">Prednáška</span><span class="prog-t">Krátke slovo na dlhú cestu k reziliencii</span><span class="prog-w">doc. PhDr. Emil Komárik, CSc.</span></div></li>
+      <li class="prog-row prog-row--break"><time class="prog-time">11:05</time><div class="prog-body"><span class="prog-k">Prestávka</span></div></li>
+      <li class="prog-row"><time class="prog-time">11:25</time><div class="prog-body"><span class="prog-k">Panelová diskusia</span><span class="prog-t">Keď riaditeľ vedie nielen školu, ale aj ľudí</span><span class="prog-w">Mgr. Ingrid Zachorecová, PaedDr. Zdenka Valeková, PhDr. Andrea Olejníková, DiS., MBA</span></div></li>
+      <li class="prog-row"><time class="prog-time">12:10</time><div class="prog-body"><span class="prog-k">Prednáška</span><span class="prog-t">Učiteľ a komunikácia v meniacom sa svete</span><span class="prog-w">PaedDr. Ladislav Alberty, PhD.</span></div></li>
+      <li class="prog-row prog-row--break"><time class="prog-time">13:00</time><div class="prog-body"><span class="prog-k">Obedňajšia prestávka</span></div></li>
+      <li class="prog-row"><time class="prog-time">13:50</time><div class="prog-body"><span class="prog-k">Hudobný vstup</span><span class="prog-t">Spev</span><span class="prog-w">Mgr. Alexandra Múdra</span></div></li>
+      <li class="prog-row"><time class="prog-time">14:00</time><div class="prog-body"><span class="prog-k">Diskusia</span><span class="prog-t">Keď povolanie vstupuje do tela</span><span class="prog-w">RNDr. Ivo Juránek, PhD., DrSc. a MUDr. Jarolím Šutka</span></div></li>
+      <li class="prog-row prog-row--break"><time class="prog-time">14:45</time><div class="prog-body"><span class="prog-k">Prestávka</span></div></li>
+      <li class="prog-row"><time class="prog-time">15:05</time><div class="prog-body"><span class="prog-k">Prednáška</span><span class="prog-t">Sebatvorba osobnosti</span><span class="prog-w">prof. PhDr. Miron Zelina, DrSc.</span></div></li>
+      <li class="prog-row"><time class="prog-time">15:55</time><div class="prog-body"><span class="prog-k">Záver podujatia</span><span class="prog-t">Spev</span><span class="prog-w">Mgr. Alexandra Múdra</span></div></li>
+      <li class="prog-row prog-row--break"><time class="prog-time">16:10</time><div class="prog-body"><span class="prog-k">Koniec podujatia</span></div></li>
+    </ol>
+    <p class="program-note">Organizátor si vyhradzuje právo na drobné zmeny v programe.</p>
+  </div>
+</section>
+
 <section class="topics" id="temy">
   <div class="topics-head reveal">
     <h2>O čom bude <span class="accent">hovoriť</span></h2>
-    <p>Hlavné témy dňa. Kliknutím na meno rečníka otvoríte jeho medailón a anotáciu.</p>
+    <p>Prednášky a panelové diskusie v poradí podľa programu. Kliknutím na meno rečníka otvoríte jeho medailón a anotáciu.</p>
   </div>
   <div class="talk-grid">
     <article class="talk-card reveal">
-      <h3 class="talk-title">Sebatvorba osobnosti</h3>
-      <p class="talk-text">Od normality osobnosti cestou šiestich stupňov ku kreativite žitia v pospolitosti. Od vzdelania k múdrosti, od manipulácie k autenticite, od škaredosti ku kráse, od zla k dobru.</p>
-      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-mz">Miron Zelina</button></div>
-    </article>
-    <article class="talk-card reveal">
-      <h3 class="talk-title">Krátke slovo na dlhú cestu k reziliencii</h3>
-      <p class="talk-text">Reziliencia — schopnosť človeka vzchopiť sa, keď ho život zrazí na zem, a opäť vyskočiť. A čo robiť, keď nie sme ako pingpongová loptička.</p>
-      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-ek">Emil Komárik</button></div>
-    </article>
-    <article class="talk-card reveal">
-      <h3 class="talk-title">Učiteľ a komunikácia v meniacom sa svete</h3>
-      <p class="talk-text">Spôsob, akým učiteľ komunikuje, ovplyvňuje atmosféru, pocit bezpečia, dôveru a kvalitu spolupráce — v triede aj v pedagogickom tíme. S praktickými aktivitami.</p>
-      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-la">Ladislav Alberty</button></div>
-    </article>
-    <article class="talk-card reveal">
-      <h3 class="talk-title">Keď povolanie vstupuje do tela</h3>
-      <p class="talk-text">Beseda o tom, ako profesijná záťaž ovplyvňuje prežívanie a zdravie. Čo sa odohráva v organizme, keď sa stres a emocionálne napätie stanú každodennou súčasťou života?</p>
-      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-ij">Ivo Juránek</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-js">Jarolím Šutka</button></div>
-    </article>
-    <article class="talk-card reveal">
+      <div class="talk-time"><b>9:05</b> · Otvorenie a prednáška</div>
       <h3 class="talk-title">Keď porozumenie sebe mení vzťahy aj školu</h3>
       <p class="talk-text">Emočná gramotnosť ako praktická profesijná kompetencia učiteľa: pri zvládaní dlhodobej záťaže, nastavovaní hraníc, náročných rozhovoroch a budovaní bezpečných vzťahov.</p>
       <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-lv">Ľubomír Vypušťák</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-zv">Zora Vypušťáková</button></div>
     </article>
     <article class="talk-card talk-card--wide reveal">
-      <h3 class="talk-title">Keď riaditeľ nevedie iba školu, ale aj ľudí</h3>
-      <p class="talk-sub">Panelová diskusia · Koučing, supervízia a wellbeing ako tri cesty k zdravšej škole</p>
+      <div class="talk-time"><b>9:35</b> · Panelová diskusia</div>
+      <h3 class="talk-title">Duševné zdravie učiteľa</h3>
+      <p class="talk-sub">Miron Zelina, Emil Komárik a Ladislav Alberty · moderuje Zora Vypušťáková</p>
       <div class="talk-text talk-text--long">
-      <p><strong>Ako vytvárať školu, v ktorej sa dobre učí, ale zároveň aj dobre pracuje?</strong></p>
-      <p>Tri riaditeľky, tri rozdielne profesijné skúsenosti a tri pohľady na podporu ľudí v školskom prostredí.</p>
-      <p><strong>Ingrid Zachorecová</strong> prináša do vedenia školy koučovací prístup – otázky, ktoré podporujú samostatnosť, zodpovednosť a rozvoj potenciálu človeka.</p>
-      <p><strong>Zdenka Valeková</strong> pracuje aj ako supervízorka a otvára tému bezpečného priestoru na reflexiu, spracovanie náročných situácií a prevenciu dlhodobého preťaženia pedagogických tímov.</p>
-      <p><strong>Andrea Olejníková</strong> sa venuje well-beingu, pozitívnej edukácii, klíme školy a vnútornému hodnoteniu jej kvality. Ukazuje, že zdravá škola nevzniká iba z dobrých úmyslov – potrebuje aj spätnú väzbu, dáta, reflexiu a vedomé rozhodnutia vedenia.</p>
-      <p>Panelová diskusia otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
-      <p>Nie ako ďalšia povinnosť. Ale ako spôsob, ako vytvárať prostredie, v ktorom ľudia môžu dlhodobo dobre pracovať, spolupracovať a rozvíjať sa.</p>
+        <p>V úvodnej panelovej diskusii sa stretnú prof. PhDr. Miron Zelina, doc. PhDr. Emil Komárik a PaedDr. Ladislav Alberty, aby predstavili seba, svoje pripravované témy aj osobný pohľad na duševné zdravie učiteľa.</p>
+        <p>Spoločne sa pozrieme na to, čo dnes vplýva na psychickú pohodu ľudí v školstve a čo im pomáha zvládať dlhodobú záťaž. Otvoríme otázku, ako sa vnútorná odolnosť, hodnoty a zmysel práce premietajú do každodenného života učiteľa. Dotkneme sa aj toho, ako naše vnútorné nastavenie a spôsob komunikácie utvárajú vzťahy a atmosféru v škole.</p>
+        <p>Diskusia ponúkne tri odborné pohľady a osobné skúsenosti, ktoré môžu inšpirovať k premýšľaniu o tom, ako si učiteľ môže chrániť svoje duševné zdravie a zostať v profesii živý a autentický.</p>
+      </div>
+      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-mz">Miron Zelina</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-ek">Emil Komárik</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-la">Ladislav Alberty</button></div>
+    </article>
+    <article class="talk-card reveal">
+      <div class="talk-time"><b>10:15</b> · Prednáška</div>
+      <h3 class="talk-title">Krátke slovo na dlhú cestu k reziliencii</h3>
+      <p class="talk-text">Reziliencia — schopnosť človeka vzchopiť sa, keď ho život zrazí na zem, a opäť vyskočiť. A čo robiť, keď nie sme ako pingpongová loptička.</p>
+      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-ek">Emil Komárik</button></div>
+    </article>
+    <article class="talk-card talk-card--wide reveal">
+      <div class="talk-time"><b>11:25</b> · Panelová diskusia</div>
+      <h3 class="talk-title">Keď riaditeľ vedie nielen školu, ale aj ľudí</h3>
+      <p class="talk-sub">Ingrid Zachorecová, Zdenka Valeková a Andrea Olejníková · moderuje Zora Vypušťáková</p>
+      <div class="talk-text talk-text--long">
+        <p>Školy sú prostredím intenzívnych medziľudských vzťahov, náročných rozhodnutí a neustálych zmien. Od pedagógov sa očakáva odborná pripravenosť, schopnosť viesť ľudí, komunikovať s rodičmi, riešiť konflikty a zvládať množstvo situácií, na ktoré neexistuje jediný správny návod. Aj profesionáli, ktorí denne poskytujú oporu druhým, však potrebujú bezpečný priestor na zastavenie, premýšľanie a hľadanie nových možností.</p>
+        <p>Panelová diskusia s tromi riaditeľkami škôl otvorí otázku, čo môže vedenie školy reálne urobiť pre duševné zdravie svojich zamestnancov a ako sa koučing, supervízia, wellbeing a hodnotenie kvality môžu stať prirodzenou súčasťou kultúry školy.</p>
+        <p>Nie ako ďalšia povinnosť. Ale ako spôsob, ako vytvárať prostredie, v ktorom ľudia môžu dlhodobo dobre pracovať, spolupracovať a rozvíjať sa.</p>
+        <p>Osobná skúsenosť riaditeliek ukáže, že požiadať o profesionálnu podporu nie je prejavom slabosti alebo zlyhania. Je to prejav zodpovednosti voči sebe, kolegom, škole aj deťom.</p>
       </div>
       <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-iz">Ingrid Zachorecová</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-zva">Zdenka Valeková</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-ao">Andrea Olejníková</button></div>
+    </article>
+    <article class="talk-card reveal">
+      <div class="talk-time"><b>12:10</b> · Prednáška</div>
+      <h3 class="talk-title">Učiteľ a komunikácia v meniacom sa svete</h3>
+      <p class="talk-text">Spôsob, akým učiteľ komunikuje, ovplyvňuje atmosféru, pocit bezpečia, dôveru a kvalitu spolupráce — v triede aj v pedagogickom tíme. S praktickými aktivitami.</p>
+      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-la">Ladislav Alberty</button></div>
+    </article>
+    <article class="talk-card reveal">
+      <div class="talk-time"><b>14:00</b> · Diskusia</div>
+      <h3 class="talk-title">Keď povolanie vstupuje do tela</h3>
+      <p class="talk-text">Diskusia o tom, ako profesijná záťaž ovplyvňuje prežívanie a zdravie. Čo sa odohráva v organizme, keď sa stres a emocionálne napätie stanú každodennou súčasťou života?</p>
+      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-ij">Ivo Juránek</button><button class="talk-chip js-open-bio" type="button" data-bio="bio-js">Jarolím Šutka</button></div>
+    </article>
+    <article class="talk-card reveal">
+      <div class="talk-time"><b>15:05</b> · Prednáška</div>
+      <h3 class="talk-title">Sebatvorba osobnosti</h3>
+      <p class="talk-text">Od normality osobnosti cestou šiestich stupňov ku kreativite žitia v pospolitosti. Od vzdelania k múdrosti, od manipulácie k autenticite, od škaredosti ku kráse, od zla k dobru.</p>
+      <div class="talk-who"><button class="talk-chip js-open-bio" type="button" data-bio="bio-mz">Miron Zelina</button></div>
     </article>
   </div>
 </section>
@@ -1240,7 +1311,7 @@
       <p>Program a predplatený obed. Počet obedov je obmedzený kapacitou kuchyne.</p>
     </div>
   </div>
-  <div class="ticket-cta reveal"><a class="cta-band-btn" href="#registracia">Dajte mi vedieť o predaji</a>
+  <div class="ticket-cta reveal"><a class="cta-band-btn js-buy" href="#vstupenky" hidden>Kúpiť vstupenku</a><a class="cta-band-btn js-presale" href="#registracia">Dajte mi vedieť o predaji</a>
     <p class="ticket-note"><strong>Ste škola alebo väčší tím?</strong> Pri objednávke väčšieho počtu vstupeniek ich nekupujte individuálne. Napíšte nám na <a href="mailto:office@priestor.plus?subject=Hromadn%C3%A9%20vstupenky%20%E2%80%93%20DZU%202027">office@priestor.plus</a> a pripravíme vám skupinovú cenu a faktúru.</p>
   </div>
   <div class="ticket-info">
@@ -1375,9 +1446,9 @@
   </div>
   <div class="practical-grid">
     <div class="practical-item reveal reveal-delay-1">
-      <div class="p-k">DÁTUM</div>
-      <div class="p-v">19. marca 2027</div>
-      <div class="p-d">Jednodňová konferencia</div>
+      <div class="p-k">DÁTUM A ČAS</div>
+      <div class="p-v"><span class="p-date">19. marca 2027</span></div>
+      <div class="p-d">Začiatok programu o <strong>9:00</strong><br>Registrácia účastníkov 8:00&nbsp;–&nbsp;9:00</div>
     </div>
     <div class="practical-item reveal reveal-delay-2">
       <div class="p-k">MIESTO</div>
@@ -1386,8 +1457,8 @@
     </div>
     <div class="practical-item reveal reveal-delay-3">
       <div class="p-k">PROGRAM</div>
-      <div class="p-v">Zverejníme čoskoro</div>
-      <div class="p-d">Presný harmonogram pripravujeme</div>
+      <div class="p-v">9:00 – 16:10</div>
+      <div class="p-d"><a href="#program">Pozrieť celý program</a></div>
     </div>
     <div class="practical-item reveal reveal-delay-4">
       <div class="p-k">ORGANIZÁTOR</div>
@@ -1422,11 +1493,15 @@
 
 <section class="cta" id="registracia">
   <h2>Zaregistrujte sa na konferenciu</h2>
-  <p>
+  <div class="cta-buy js-buy-block" hidden>
+    <p>Predaj vstupeniek je otvorený. Konferencia sa začína 19. marca 2027 o 9:00, registrácia účastníkov prebieha od 8:00.</p>
+    <a class="cta-buy-btn js-buy" href="#vstupenky" hidden>Kúpiť vstupenku</a>
+  </div>
+  <p class="js-presale">
     Predpredaj vstupeniek ešte len spúšťame. Nechajte nám e-mail a napíšeme vám,
     hneď ako bude registrácia otvorená — dostanete miesto medzi prvými. Dáme vám vedieť aj vtedy, keď pribudne nový hosť alebo anotácia.
   </p>
-  <form class="cta-form" id="regForm" novalidate>
+  <form class="cta-form js-presale" id="regForm" novalidate>
     <label class="visually-hidden" for="regEmail">Váš e-mail</label>
     <div class="cta-row">
       <input type="email" id="regEmail" name="email" placeholder="váš e-mail" autocomplete="email" required>
@@ -1439,7 +1514,7 @@
     </label>
     <div class="cta-status" id="regStatus" role="status" aria-live="polite"></div>
   </form>
-  <div class="cta-note">Predaj vstupeniek spúšťame v decembri 2026.</div>
+  <div class="cta-note js-presale">Predaj vstupeniek spúšťame v decembri 2026. Konferencia sa začína 19. 3. 2027 o 9:00 (registrácia od 8:00).</div>
 </section>
 
 <section class="ask" id="opytajte-sa">
@@ -1463,6 +1538,13 @@
   <div class="faq-inner reveal">
     <h2>Časté otázky a odpovede</h2>
     <div class="faq-list">
+      <details class="faq-item">
+        <summary>Kedy sa konferencia začína?</summary>
+        <div class="faq-a">
+          <p>Konferencia sa koná v <strong>piatok 19. marca 2027</strong>. Program sa začína o <strong>9:00</strong>.</p>
+          <p>Registrácia účastníkov prebieha od <strong>8:00 do 9:00</strong> priamo na mieste, na 2. poschodí Radošinského naivného divadla. Odporúčame prísť s miernym predstihom, aby ste si stihli odložiť veci v šatni a nájsť si miesto.</p>
+        </div>
+      </details>
       <details class="faq-item">
         <summary>Miesto konania</summary>
         <div class="faq-a">
@@ -1551,7 +1633,7 @@
 
 <footer class="site-footer">
   <span>© 2027 PRIESTOR PLUS s. r. o. · Priestor pre zmenu</span>
-  <span>Duševné zdravie učiteľa — konferencia o človeku, ktorý učí · 19. 3. 2027, Bratislava</span>
+  <span>Duševné zdravie učiteľa — konferencia o človeku, ktorý učí · 19. 3. 2027 o 9:00, Bratislava</span>
   <span><a href="mailto:office@priestor.plus">office@priestor.plus</a></span>
 </footer>
 
@@ -1664,6 +1746,33 @@
     closeBtn.addEventListener('click', close);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  })();
+
+  // celý blok rečníka otvára medailón (okrem fotky, ktorá ju zväčšuje)
+  document.querySelectorAll('.speaker-item').forEach(li => {
+    const nameBtn = li.querySelector('.sp-name-btn');
+    if (!nameBtn) return;
+    li.classList.add('is-clickable');
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, [data-zoom]')) return;
+      nameBtn.click();
+    });
+  });
+
+  // ===== PREDAJ VSTUPENIEK =====
+  // Keď príde odkaz z TicketLive, vložte ho sem. Tlačidlá „Kúpiť vstupenku“ sa zobrazia
+  // a e-mailový formulár „Chcem miesto“ sa skryje. Prázdne = predaj ešte nebeží.
+  // Náhľad bez odkazu: pridajte k adrese ?nahlad-predaja
+  (function(){
+    const TICKET_URL = '';
+    const preview = /[?&]nahlad-predaja/.test(location.search);
+    if (!TICKET_URL && !preview) return;
+    document.querySelectorAll('.js-buy').forEach(a => {
+      a.hidden = false;
+      if (TICKET_URL) { a.href = TICKET_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    });
+    document.querySelectorAll('.js-buy-block').forEach(x => x.hidden = false);
+    document.querySelectorAll('.js-presale').forEach(x => x.hidden = true);
   })();
 
   // speaker photo lightbox
