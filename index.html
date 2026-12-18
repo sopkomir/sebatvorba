@@ -739,7 +739,7 @@
     <li><a href="#faq">Otázky</a></li>
   </ul>
   <div class="nav-right">
-    <a href="#registracia" class="nav-cta">Zaregistrovať sa</a>
+    <a href="https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela" target="_blank" rel="noopener" class="nav-cta">Kúpiť vstupenku</a>
     <button class="menu-btn" id="menuBtn" aria-label="Otvoriť menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -753,7 +753,7 @@
   <a href="#vstupenky">Vstupenky</a>
   <a href="#info">Info</a>
   <a href="#faq">Otázky</a>
-  <a href="#registracia" class="nav-cta">Zaregistrovať sa</a>
+  <a href="https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela" target="_blank" rel="noopener" class="nav-cta">Kúpiť vstupenku</a>
 </div>
 
 <section class="hero">
@@ -1187,8 +1187,8 @@
 
 <section class="cta-band">
   <div class="cta-band-inner reveal">
-    <p>Chcete mať miesto istené? Nechajte nám e-mail a dáme vám vedieť, hneď ako sa otvorí predaj.</p>
-    <a class="cta-band-btn" href="#registracia">Chcem miesto</a>
+    <p>Predaj vstupeniek je otvorený. Zabezpečte si miesto na konferencii 19. marca 2027 o 9:00.</p>
+    <a class="cta-band-btn" href="https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela" target="_blank" rel="noopener">Kúpiť vstupenku</a>
   </div>
 </section>
 
@@ -1311,7 +1311,7 @@
 <section class="tickets" id="vstupenky">
   <div class="tickets-head reveal">
     <h2>Vstupenky <span class="accent">a stravovanie</span></h2>
-    <p>Predaj vstupeniek spúšťame v decembri 2026. Nechajte nám e-mail a dáme vám vedieť ako prvým.</p>
+    <p>Predaj vstupeniek je otvorený cez <a href="https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela" target="_blank" rel="noopener">TicketLive</a>. Vstupenky si môžete zakúpiť do 18. marca 2027.</p>
   </div>
   <div class="ticket-grid">
     <div class="ticket reveal">
@@ -1506,7 +1506,7 @@
 <section class="timeline" id="casova-os">
   <div class="tl-head reveal"><h2>Čo nás <span class="accent">čaká?</span></h2></div>
   <ol class="tl-list">
-    <li class="reveal"><span class="tl-m">December</span><span class="tl-t">Spúšťame predaj vstupeniek</span></li>
+    <li class="reveal"><span class="tl-m">December</span><span class="tl-t">Spustili sme predaj vstupeniek</span></li>
     <li class="reveal reveal-delay-1"><span class="tl-m">December – január</span><span class="tl-t">Predstavujeme rečníkov a ich témy</span></li>
     <li class="reveal reveal-delay-2"><span class="tl-m">Február</span><span class="tl-t">Prinášame kompletný program a partnerov konferencie</span></li>
     <li class="reveal reveal-delay-3"><span class="tl-m">Marec</span><span class="tl-t">Finalizujeme praktické informácie a tešíme sa na spoločné stretnutie</span></li>
@@ -1514,7 +1514,7 @@
 </section>
 
 <section class="cta" id="registracia">
-  <h2>Zaregistrujte sa na konferenciu</h2>
+  <h2>Kúpte si vstupenku na konferenciu</h2>
   <div class="cta-buy js-buy-block" hidden>
     <p>Predaj vstupeniek je otvorený. Konferencia sa začína 19. marca 2027 o 9:00, registrácia účastníkov prebieha od 8:00.</p>
     <a class="cta-buy-btn js-buy" href="#vstupenky" hidden>Kúpiť vstupenku</a>
@@ -1645,7 +1645,7 @@
       <details class="faq-item">
         <summary>Predaj vstupeniek</summary>
         <div class="faq-a">
-          <p>Vstupenky bude možné zakúpiť cez TicketLive do <strong>18. marca 2027</strong>.</p>
+          <p>Vstupenky si môžete zakúpiť cez <a href="https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela" target="_blank" rel="noopener">TicketLive</a> do <strong>18. marca 2027</strong>.</p>
           <p>Pri záujme o hromadné vstupenky nás kontaktujte priamo na <a href="mailto:office@priestor.plus?subject=Hromadn%C3%A9%20vstupenky%20%E2%80%93%20DZU%202027">office@priestor.plus</a>. Pripravíme vám skupinovú ponuku a následne faktúru.</p>
         </div>
       </details>
@@ -1786,7 +1786,7 @@
   // a e-mailový formulár „Chcem miesto“ sa skryje. Prázdne = predaj ešte nebeží.
   // Náhľad bez odkazu: pridajte k adrese ?nahlad-predaja
   (function(){
-    const TICKET_URL = '';
+    const TICKET_URL = 'https://www.ticketlive.sk/sk/event/konferencia-dusevne-zdravie-ucitela';
     const preview = /[?&]nahlad-predaja/.test(location.search);
     if (!TICKET_URL && !preview) return;
     document.querySelectorAll('.js-buy').forEach(a => {
